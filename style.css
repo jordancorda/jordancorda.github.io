@@ -1,4 +1,5 @@
 @charset "UTF-8";
+.mobile-menu-trigger {display:none}
 :root {--bg:#0b0b0c;--ink:#f1efec;--muted:#aaa8a6;--coral:#e7a08d;--ice:#bbdce3;--rule:#343434; color-scheme:dark}
 * {box-sizing:border-box}
 html {scroll-behavior:smooth;scroll-padding-top:86px}
@@ -2787,3 +2788,4 @@ html[lang="en"] #music .album-story-compact-buy .album-purchase-en {display:inli
  body:not(.press-page) .site-head .nav,
  body:not(.press-page) .site-head .lang{transition:none !important;}
 }
+

@@ -7,7 +7,7 @@
 <meta name="description" content="Press coverage, album reviews and Corriere della Sera feature about Jordan Corda's Awakenings.">
 <link rel="canonical" href="https://jordancorda.com/press.html">
 <title>Press — Jordan Corda | Awakenings</title>
-<link rel="stylesheet" href="style.css?v=awakenings-credits-20261107-01">
+<link rel="stylesheet" href="style.css?v=accessibility-20261201-01">
 <style>
 /* Press-only presentation. No changes to the rest of the website. */
 html{scroll-behavior:smooth}
@@ -172,8 +172,8 @@ body.press-page > main,body.press-page > footer{position:relative;z-index:2;}
  </section>
  <section class="press-clippings"><div class="press-shell"><div class="press-label"><span class="press-it">Dalla carta stampata</span><span class="press-en">In print</span></div><h2>Corriere della Sera<br><em>Il discografo</em></h2>
   <div class="press-scans">
-   <a class="press-scan" href="assets/865085811_29351397757800018_4231709560568208691_n.jpg" data-press-image="1" aria-label="Apri prima scansione del Corriere della Sera"><img src="assets/865085811_29351397757800018_4231709560568208691_n.jpg" alt="Corriere della Sera, prima scansione dell'articolo su Awakenings" loading="lazy"><figcaption><span>Corriere della Sera</span><span><span class="press-it">Apri scansione</span><span class="press-en">Open scan</span> ↗</span></figcaption></a>
-   <a class="press-scan" href="assets/868159442_29351397444466716_6966436352140500517_n.jpg" data-press-image="2" aria-label="Apri seconda scansione del Corriere della Sera"><img src="assets/868159442_29351397444466716_6966436352140500517_n.jpg" alt="Il discografo, Fabrizio Versienti: articolo su Awakenings" loading="lazy"><figcaption><span>Il discografo · Fabrizio Versienti</span><span><span class="press-it">Apri scansione</span><span class="press-en">Open scan</span> ↗</span></figcaption></a>
+   <a class="press-scan" href="assets/865085811_29351397757800018_4231709560568208691_n.jpg" data-press-image="1" aria-label="Apri prima scansione del Corriere della Sera" data-aria-it="Apri prima scansione del Corriere della Sera" data-aria-en="Open first Corriere della Sera scan"><img src="assets/865085811_29351397757800018_4231709560568208691_n.jpg" alt="Corriere della Sera, prima scansione dell'articolo su Awakenings" loading="lazy"><figcaption><span>Corriere della Sera</span><span><span class="press-it">Apri scansione</span><span class="press-en">Open scan</span> ↗</span></figcaption></a>
+   <a class="press-scan" href="assets/868159442_29351397444466716_6966436352140500517_n.jpg" data-press-image="2" aria-label="Apri seconda scansione del Corriere della Sera" data-aria-it="Apri seconda scansione del Corriere della Sera" data-aria-en="Open second Corriere della Sera scan"><img src="assets/868159442_29351397444466716_6966436352140500517_n.jpg" alt="Il discografo, Fabrizio Versienti: articolo su Awakenings" loading="lazy"><figcaption><span>Il discografo · Fabrizio Versienti</span><span><span class="press-it">Apri scansione</span><span class="press-en">Open scan</span> ↗</span></figcaption></a>
   </div>
  </div></section>
  <section class="press-links press-shell"><div class="press-label"><span class="press-it">Letture</span><span class="press-en">Further reading</span></div>
@@ -190,7 +190,7 @@ body.press-page > main,body.press-page > footer{position:relative;z-index:2;}
  </section>
 </main>
 <footer class="press-footer"><div class="press-shell">© Jordan Corda · 2026</div></footer>
-<div class="press-lightbox" id="press-lightbox" role="dialog" aria-modal="true" aria-label="Scansione articolo"><button class="press-close" id="press-close" type="button" aria-label="Chiudi">✕</button><img id="press-large-img" alt="Scansione dell'articolo"></div>
+<div class="press-lightbox" id="press-lightbox" role="dialog" aria-modal="true" aria-label="Scansione articolo" data-aria-it="Scansione articolo" data-aria-en="Article scan"><button class="press-close" id="press-close" type="button" aria-label="Chiudi" data-aria-it="Chiudi" data-aria-en="Close">✕</button><img id="press-large-img" alt="Scansione dell'articolo"></div>
 <script>
 (()=>{
  const header=document.getElementById('press-header');
@@ -199,7 +199,7 @@ body.press-page > main,body.press-page > footer{position:relative;z-index:2;}
  const it=document.getElementById('it'),en=document.getElementById('en');
  const mobile=window.matchMedia('(max-width:760px)');
  let lastScroll=0,hideTimer=null;
- const setMenu=open=>{header.classList.toggle('mobile-menu-open',open);mobileButton.setAttribute('aria-expanded',String(open));};
+ const setMenu=open=>{header.classList.toggle('mobile-menu-open',open);mobileButton.setAttribute('aria-expanded',String(open));const english=document.documentElement.lang==='en';mobileButton.setAttribute('aria-label',english?(open?'Close menu':'Open menu'):(open?'Chiudi menu':'Apri menu'));};
  mobileButton.addEventListener('click',()=>setMenu(!header.classList.contains('mobile-menu-open')));
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
  document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))setMenu(false)});
@@ -218,6 +218,8 @@ body.press-page > main,body.press-page > footer{position:relative;z-index:2;}
  scrollHeader();
  const setLang=code=>{
   document.documentElement.lang=code;
+  setMenu(header.classList.contains('mobile-menu-open'));
+  document.querySelectorAll('[data-aria-it][data-aria-en]').forEach(el=>el.setAttribute('aria-label',el.getAttribute('data-aria-'+code)));
   it.setAttribute('aria-pressed',String(code==='it'));en.setAttribute('aria-pressed',String(code==='en'));
   document.querySelectorAll('[data-it][data-en]').forEach(el=>el.textContent=el.getAttribute('data-'+code));
   try{localStorage.setItem('jc_epk_language',code)}catch(e){}
@@ -225,13 +227,15 @@ body.press-page > main,body.press-page > footer{position:relative;z-index:2;}
  it.addEventListener('click',()=>setLang('it'));en.addEventListener('click',()=>setLang('en'));
  try{if(localStorage.getItem('jc_epk_language')==='en')setLang('en')}catch(e){}
  const box=document.getElementById('press-lightbox'),large=document.getElementById('press-large-img');
+ const closeButton=document.getElementById('press-close');
+ let opener=null,previousOverflow='';
  document.querySelectorAll('[data-press-image]').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault();large.src=a.getAttribute('href');box.setAttribute('open','');document.body.style.overflow='hidden';
+  e.preventDefault();opener=a;previousOverflow=document.body.style.overflow;large.src=a.getAttribute('href');box.setAttribute('open','');document.body.style.overflow='hidden';closeButton.focus();
  }));
- const close=()=>{box.removeAttribute('open');document.body.style.overflow='';large.removeAttribute('src');};
- document.getElementById('press-close').addEventListener('click',close);
+ const close=()=>{box.removeAttribute('open');document.body.style.overflow=previousOverflow;large.removeAttribute('src');opener?.focus();};
+ closeButton.addEventListener('click',close);
  box.addEventListener('click',e=>{if(e.target===box)close()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.hasAttribute('open'))close()});
+ document.addEventListener('keydown',e=>{if(!box.hasAttribute('open'))return;if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();closeButton.focus();}});
 })();
 </script>
 </body></html>

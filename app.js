@@ -12,6 +12,9 @@ function records(){
 }
 function lang(code){
  const copy=tr[code];document.documentElement.lang=code;
+ document.querySelectorAll('[data-aria-it][data-aria-en]').forEach(node=>node.setAttribute('aria-label',node.getAttribute('data-aria-'+code)));
+ const menu=document.querySelector('.mobile-menu-trigger');
+ if(menu) menu.setAttribute('aria-label',code==='en'?(menu.getAttribute('aria-expanded')==='true'?'Close navigation menu':'Open navigation menu'):(menu.getAttribute('aria-expanded')==='true'?'Chiudi menu di navigazione':'Apri menu di navigazione'));
  document.querySelectorAll('[data-t]').forEach(node=>{const val=copy[node.dataset.t];if(val!==undefined)node.textContent=val});
  $('#bioShort').textContent=d.bio[code][0];
  $('#bioLong').innerHTML=d.bio[code].slice(1).map(p=>`<p>${escapeHTML(p)}</p>`).join('');
@@ -46,7 +49,7 @@ document.querySelectorAll('.video-box').forEach(box=>{
  }
  button?.addEventListener('click',()=>{
   const iframe=document.createElement('iframe');
-  iframe.title=box.dataset.video==='t7Ljt7eULN0'?'Awakenings — video':'Vibrafono solo — video';
+  iframe.title=button.getAttribute('aria-label') || 'Video';
   iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(box.dataset.video)+'?rel=0&autoplay=1';
   iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   iframe.referrerPolicy='strict-origin-when-cross-origin';
@@ -189,7 +192,8 @@ lang(start);
  const header=document.querySelector('.site-head');
  const inner=header?.querySelector('.head-inner');
  const nav=inner?.querySelector('.nav');
- if(!header||!inner||!nav||!window.matchMedia('(max-width:760px)').matches)return;
+ if(!header||!inner||!nav)return;
+ const mobile=window.matchMedia('(max-width:760px)');
  const trigger=document.createElement('button');
  trigger.type='button';trigger.className='mobile-menu-trigger';
  trigger.setAttribute('aria-label','Apri menu di navigazione');
@@ -197,9 +201,12 @@ lang(start);
  nav.id=nav.id||'jc-mobile-nav';trigger.setAttribute('aria-controls',nav.id);
  trigger.innerHTML='<span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>';
  inner.insertBefore(trigger,nav);
- const setOpen=open=>{header.classList.toggle('mobile-menu-open',open);trigger.setAttribute('aria-expanded',String(open));trigger.setAttribute('aria-label',open?'Chiudi menu di navigazione':'Apri menu di navigazione');};
+ const setOpen=open=>{header.classList.toggle('mobile-menu-open',open);trigger.setAttribute('aria-expanded',String(open));const en=document.documentElement.lang==='en';trigger.setAttribute('aria-label',en?(open?'Close navigation menu':'Open navigation menu'):(open?'Chiudi menu di navigazione':'Apri menu di navigazione'));};
+ setOpen(false);
+ mobile.addEventListener('change',()=>setOpen(false));
  trigger.addEventListener('click',()=>setOpen(!header.classList.contains('mobile-menu-open')));
  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setOpen(false)));
  document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))setOpen(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
 })();
+

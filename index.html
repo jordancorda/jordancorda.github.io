@@ -19,9 +19,9 @@
 <link rel="canonical" href="https://jordancorda.com/">
 <link rel="icon" href="assets/awakenings-cover.jpg">
 <title>Jordan Corda — Vibraphonist & Composer</title>
-<link rel="stylesheet" href="style.css?v=home-nav-30px-20261109-05">
+<link rel="stylesheet" href="style.css?v=accessibility-20261201-01">
 <script src="data.js?v=confluence-20261114-01" defer></script>
-<script src="app.js?v=standalone-press-menu-fix-20261108-01" defer></script>
+<script src="app.js?v=accessibility-20261201-01" defer></script>
 
 <style id="awakenings-artwork-flip-only">
 /* V12: isolated 3D artwork flip. Existing layout, scrolling, zoom and site CSS stay untouched. */
@@ -132,7 +132,7 @@
   <div class="shell featured-video-between-intro-and-album">
    <article class="video-unit video-featured">
     <div class="video-box">
-     <video id="awakenings-local-video" controls playsinline preload="auto" poster="https://i.ytimg.com/vi/t7Ljt7eULN0/maxres1.jpg" aria-label="Awakenings — video" style="display:block;width:100%;height:100%;object-fit:contain;">
+     <video id="awakenings-local-video" controls playsinline preload="metadata" poster="https://i.ytimg.com/vi/t7Ljt7eULN0/maxres1.jpg" aria-label="Awakenings — video" style="display:block;width:100%;height:100%;object-fit:contain;">
       <source src="assets/Awakenings_teaser_1080p_web.mp4?v=20261104-02" type="video/mp4">
      </video>
      <script>
@@ -142,11 +142,9 @@
        if (!player || !source) return;
        let alternateTried = false;
        let fallbackShown = false;
-       let timeout;
        const showFallback = () => {
         if (fallbackShown) return;
         fallbackShown = true;
-        clearTimeout(timeout);
         player.style.display = 'none';
         const link = document.createElement('a');
         link.href = 'https://raw.githubusercontent.com/jordancorda/jordancorda.github.io/main/assets/Awakenings_teaser_1080p_web.mp4';
@@ -160,15 +158,11 @@
         if (player.readyState >= 1) return;
         if (alternateTried) { showFallback(); return; }
         alternateTried = true;
-        clearTimeout(timeout);
         source.src = 'https://raw.githubusercontent.com/jordancorda/jordancorda.github.io/main/assets/Awakenings_teaser_1080p_web.mp4';
         player.load();
-        timeout = setTimeout(() => { if (player.readyState < 1) showFallback(); }, 9000);
        };
-       player.addEventListener('loadedmetadata', () => clearTimeout(timeout));
        player.addEventListener('error', tryAlternate);
        source.addEventListener('error', tryAlternate);
-       timeout = setTimeout(tryAlternate, 9000);
       })();
      </script>
     </div>
@@ -221,22 +215,22 @@
   <div class="video-grid">
    <article class="video-unit video-secondary">
     <div class="video-box" data-video="VmVXGVGsmdA">
-     <button class="video-preview" type="button" aria-label="Riproduci il video di vibrafono solo" style="--video-thumb:url('https://i.ytimg.com/vi/VmVXGVGsmdA/hqdefault.jpg')"><span class="video-play" aria-hidden="true">▶</span></button>
+     <button class="video-preview" type="button" aria-label="Riproduci il video di vibrafono solo" data-aria-it="Riproduci il video di vibrafono solo" data-aria-en="Play the solo vibraphone video" style="--video-thumb:url('https://i.ytimg.com/vi/VmVXGVGsmdA/hqdefault.jpg')"><span class="video-play" aria-hidden="true">▶</span></button>
     </div>
    </article>
    <article class="video-unit video-secondary">
     <div class="video-box" data-video="5akqEirMzqM">
-     <button class="video-preview" type="button" aria-label="Riproduci il secondo video YouTube" style="--video-thumb:url('https://i.ytimg.com/vi/5akqEirMzqM/hqdefault.jpg')"><span class="video-play" aria-hidden="true">▶</span></button>
+     <button class="video-preview" type="button" aria-label="Riproduci il secondo video YouTube" data-aria-it="Riproduci il secondo video YouTube" data-aria-en="Play the second YouTube video" style="--video-thumb:url('https://i.ytimg.com/vi/5akqEirMzqM/hqdefault.jpg')"><span class="video-play" aria-hidden="true">▶</span></button>
     </div>
    </article>
    <article class="video-unit video-secondary">
     <div class="video-box" data-video="Ic6AkPdOe0Y">
-     <button class="video-preview" type="button" aria-label="Riproduci il terzo video YouTube" style="--video-thumb:url('https://i.ytimg.com/vi/Ic6AkPdOe0Y/hqdefault.jpg')"><span class="video-play" aria-hidden="true">▶</span></button>
+     <button class="video-preview" type="button" aria-label="Riproduci il terzo video YouTube" data-aria-it="Riproduci il terzo video YouTube" data-aria-en="Play the third YouTube video" style="--video-thumb:url('https://i.ytimg.com/vi/Ic6AkPdOe0Y/hqdefault.jpg')"><span class="video-play" aria-hidden="true">▶</span></button>
     </div>
    </article>
    <article class="video-unit video-secondary">
     <div class="video-box" data-video="2WOS6ySKXLs">
-     <button class="video-preview" type="button" aria-label="Riproduci il quarto video YouTube" style="--video-thumb:url('https://i.ytimg.com/vi/2WOS6ySKXLs/hqdefault.jpg')"><span class="video-play" aria-hidden="true">▶</span></button>
+     <button class="video-preview" type="button" aria-label="Riproduci il quarto video YouTube" data-aria-it="Riproduci il quarto video YouTube" data-aria-en="Play the fourth YouTube video" style="--video-thumb:url('https://i.ytimg.com/vi/2WOS6ySKXLs/hqdefault.jpg')"><span class="video-play" aria-hidden="true">▶</span></button>
     </div>
    </article>
   </div>
@@ -386,3 +380,4 @@
 </script>
 </body>
 </html>
+
