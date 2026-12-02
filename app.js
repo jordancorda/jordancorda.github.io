@@ -50,7 +50,7 @@ document.querySelectorAll('.video-box').forEach(box=>{
  button?.addEventListener('click',()=>{
   const iframe=document.createElement('iframe');
   iframe.title=button.getAttribute('aria-label') || 'Video';
-  iframe.src='https://www.www.youtube.com/embed/'+encodeURIComponent(box.dataset.video)+'?rel=0&autoplay=1';
+  iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(box.dataset.video)+'?rel=0&autoplay=1';
   iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   iframe.referrerPolicy='strict-origin-when-cross-origin';
   iframe.allowFullscreen=true;
